@@ -109,6 +109,7 @@ O modo de memória cria `build\macsc-memoria.exe` e deixa o compilador normal di
 - [Explicação do código](docs/EXPLICACAO_DO_CODIGO.md) explica as funções, estruturas e etapas de cada arquivo.
 - [Relatório acadêmico](docs/RELATORIO.md) registra objetivo, conceitos, metodologia, decisões e referências.
 - [Conformidade e resultados](docs/CONFORMIDADE_E_TESTES.md) relaciona cada exigência do enunciado com a evidência de validação.
+- [Instalação do Visual Studio e ativação do ambiente x86](docs/INSTALACAO_VISUAL_STUDIO.md) explica como instalar o `cl.exe` no disco `C:` ou `D:`.
 
 ## Quando aparecer um erro
 
@@ -120,3 +121,83 @@ O modo de memória cria `build\macsc-memoria.exe` e deixa o compilador normal di
 | Erro léxico, sintático ou semântico | Leia linha e coluna. Em caso de pontuação ausente, o parser pode apontar o início do comando seguinte, onde percebeu a falta. |
 | Entrada inválida ao executar o programa | Use o tipo esperado. Em `float`, digite `7.5` com ponto. Para `bool`, use `true`, `false`, `1` ou `0`. |
 | Saída em uso | Feche o programa gerado antes de recompilar com o mesmo nome. |
+
+## Instalar o compilador C/C++ do Visual Studio
+
+O projeto precisa do `cl.exe` da Microsoft. Não é necessário copiar um único `cl.exe`: ele deve continuar junto com o MSVC, o Windows SDK e as bibliotecas instaladas.
+
+### Instalar pelo Visual Studio Installer
+
+1. Baixe e execute o **Visual Studio Installer** ou o **Build Tools for Visual Studio**.
+2. Na aba **Workloads**, marque **Desktop development with C++**.
+3. No painel lateral de componentes individuais, confirme:
+   - **MSVC v143 — VS 2022 C++ x64/x86 build tools** ou a versão v142 equivalente do Visual Studio 2019;
+   - **Windows 10 SDK** ou **Windows 11 SDK**;
+   - ferramentas de compilação para x86 e x64.
+4. Abra **Opções de instalação** ou **Local da instalação**.
+5. Para instalar no disco `D:`, escolha um caminho como `D:\VisualStudio`.
+6. Conclua a instalação e reinicie o terminal.
+
+Também é possível manter a instalação no disco `C:`. Isso não muda o projeto. Instalar no `D:` só exige que o terminal ativo saiba o caminho da ferramenta.
+
+### Abrir o ambiente correto
+
+No menu Iniciar, procure e abra:
+
+```text
+x86 Native Tools Command Prompt for VS 2022
+```
+
+ou:
+
+```text
+x86 Native Tools Command Prompt for VS 2019
+```
+
+Nesse terminal, confirme a ferramenta:
+
+```bat
+where cl
+cl
+```
+
+O comando `where cl` deve mostrar um caminho terminado em `cl.exe`. Se ele não encontrar `cl.exe`, o componente C++ não está instalado ou o terminal não foi aberto corretamente.
+
+No ambiente desta máquina, o Visual Studio Build Tools 2019 foi encontrado em:
+
+```text
+C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools
+```
+
+Quando o caminho tiver sido configurado manualmente no `D:`, você pode ativar o ambiente em um Prompt de Comando ou PowerShell comum:
+
+```bat
+call "D:\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
+where cl
+```
+
+No PowerShell, não use `call`. Entre no PowerShell pelo próprio terminal x86 ou execute o script que ativa o ambiente por meio de `cmd.exe`:
+
+```powershell
+cmd.exe /k '"D:\VisualStudio\VC\Auxiliary\Build\vcvars32.bat" && cd /d "D:\Trabalho Compiladores\macslang-a3-c"'
+```
+
+### Compilar a partir do PowerShell
+
+Depois que `where cl` encontrar o compilador, execute no PowerShell:
+
+```powershell
+Set-Location "D:\Trabalho Compiladores\macslang-a3-c"
+.\compilar.bat
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\testes\testar.ps1"
+```
+
+No Prompt de Comando, use:
+
+```bat
+cd /d "D:\Trabalho Compiladores\macslang-a3-c"
+compilar.bat
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File testes\testar.ps1
+```
+
+Não execute `compilar.bat` a partir do PowerShell com `cd /d`; `/d` é uma opção do `cd` do Prompt de Comando, não do `Set-Location` do PowerShell.
