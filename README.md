@@ -163,36 +163,51 @@ cl
 
 O comando `where cl` deve mostrar um caminho terminado em `cl.exe`. Se ele não encontrar `cl.exe`, o componente C++ não está instalado ou o terminal não foi aberto corretamente.
 
-No ambiente desta máquina, o Visual Studio Build Tools 2019 foi encontrado em:
+## Procedimento na maquina do criador máquina
+
+Nesta máquina, o Visual Studio Build Tools 2019 está instalado em:
 
 ```text
 C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools
 ```
 
-Quando o caminho tiver sido configurado manualmente no `D:`, você pode ativar o ambiente em um Prompt de Comando ou PowerShell comum:
+O script que ativa o ambiente x86 está em:
+
+```text
+C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars32.bat
+```
+
+O compilador x86 está em:
+
+```text
+C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Tools\MSVC\14.29.30133\bin\Hostx86\x86\cl.exe
+```
+
+Há também uma variante `Hostx64\x86\cl.exe`. A forma recomendada não é chamar esse arquivo diretamente, mas ativar o ambiente x86 pelo script `vcvars32.bat`.
+
+### Usar no Prompt de Comando
+
+Abra o **Prompt de Comando**, não o PowerShell, e execute:
 
 ```bat
-call "D:\VisualStudio\VC\Auxiliary\Build\vcvars32.bat"
+call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars32.bat"
 where cl
+cd /d "D:\Trabalho Compiladores\macslang-a3-c"
+compilar.bat
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File testes\testar.ps1
 ```
 
-No PowerShell, não use `call`. Entre no PowerShell pelo próprio terminal x86 ou execute o script que ativa o ambiente por meio de `cmd.exe`:
+O retorno de `where cl` deve apontar para o diretório `Hostx86\x86` ou `Hostx64\x86`.
+
+### Usar no PowerShell
+
+No PowerShell, ative o ambiente por meio do `cmd.exe`:
 
 ```powershell
-cmd.exe /k '"D:\VisualStudio\VC\Auxiliary\Build\vcvars32.bat" && cd /d "D:\Trabalho Compiladores\macslang-a3-c"'
+cmd.exe /k 'call "C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools\VC\Auxiliary\Build\vcvars32.bat"'
 ```
 
-### Compilar a partir do PowerShell
-
-Depois que `where cl` encontrar o compilador, execute no PowerShell:
-
-```powershell
-Set-Location "D:\Trabalho Compiladores\macslang-a3-c"
-.\compilar.bat
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\testes\testar.ps1"
-```
-
-No Prompt de Comando, use:
+Dentro da nova janela de `cmd.exe`, execute:
 
 ```bat
 cd /d "D:\Trabalho Compiladores\macslang-a3-c"
@@ -200,4 +215,13 @@ compilar.bat
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File testes\testar.ps1
 ```
 
-Não execute `compilar.bat` a partir do PowerShell com `cd /d`; `/d` é uma opção do `cd` do Prompt de Comando, não do `Set-Location` do PowerShell.
+### Executar o compilador criado
+
+Após `compilar.bat` terminar com sucesso:
+
+```bat
+build\macsc.exe exemplos\fatorial.macs
+build\fatorial.exe
+```
+
+Digite `5` no programa e confira a saída `O fatorial de 5 é 120`.
