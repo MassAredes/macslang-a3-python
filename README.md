@@ -8,6 +8,18 @@ fonte .macs → análise léxica → análise sintática → análise semântica
                                                                   cl.exe → .exe x86
 ```
 
+## Documentação inicial recomendada
+
+Se você está estudando compiladores pela primeira vez, leia nesta ordem:
+
+1. [Como funciona](docs/COMO_FUNCIONA.md)
+2. [Guia do estudante](docs/GUIA_DO_ESTUDANTE.md)
+3. [Gramática resumida](docs/GRAMATICA.md)
+4. [Roteiro de apresentação](docs/APRESENTACAO.md)
+5. [Como o código foi organizado](docs/EXPLICACAO_DO_CODIGO.md)
+
+Os documentos evitam detalhes industriais desnecessários e mostram o trabalho como uma implementação didática em C, adequada ao nível de quem teve algumas aulas de compiladores.
+
 ## Compilar no Windows
 
 Use o **x86 Native Tools Command Prompt** da sua instalação do Visual Studio. É preciso ter o componente de compilação C/C++ para x86 e o SDK do Windows. A versão conferida neste projeto é o Visual Studio Build Tools 2019, com MSVC 19.29 e Windows SDK 10.0.19041. O projeto usa bibliotecas da própria ferramenta e do Windows. [Ferramentas de linha de comando do Visual Studio](https://learn.microsoft.com/pt-br/cpp/build/building-on-the-command-line?view=msvc-170)
