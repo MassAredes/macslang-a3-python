@@ -36,11 +36,11 @@ Cada fase é um **módulo separado**, como o enunciado exige. A saída de uma é
 
 | Fase | Módulo | Botão |
 |---|---|---|
-| 1️⃣ Analisador léxico | `lexer.py` | [![lexer.py](https://img.shields.io/badge/lexer.py-abrir_arquivo-blue?style=for-the-badge)](lexer.py) |
-| 2️⃣ Analisador sintático | `parser.py` | [![parser.py](https://img.shields.io/badge/parser.py-abrir_arquivo-green?style=for-the-badge)](parser.py) |
-| 3️⃣ Analisador semântico | `semantico.py` | [![semantico.py](https://img.shields.io/badge/semantico.py-abrir_arquivo-orange?style=for-the-badge)](semantico.py) |
-| 4️⃣ Gerador de código | `gerador_c.py` | [![gerador_c.py](https://img.shields.io/badge/gerador__c.py-abrir_arquivo-red?style=for-the-badge)](gerador_c.py) |
-| 🧵 Liga as fases e chama o `cl.exe` | `main.py` | [![main.py](https://img.shields.io/badge/main.py-abrir_arquivo-blueviolet?style=for-the-badge)](main.py) |
+| 1️⃣ Analisador léxico | `lexer.c` | [![lexer.py](https://img.shields.io/badge/lexer.py-abrir_arquivo-blue?style=for-the-badge)](lexer.py) |
+| 2️⃣ Analisador sintático | `parser.c` | [![parser.py](https://img.shields.io/badge/parser.py-abrir_arquivo-green?style=for-the-badge)](parser.py) |
+| 3️⃣ Analisador semântico | `semantico.c` | [![semantico.py](https://img.shields.io/badge/semantico.py-abrir_arquivo-orange?style=for-the-badge)](semantico.py) |
+| 4️⃣ Gerador de código | `gerador_c.c` | [![gerador_c.py](https://img.shields.io/badge/gerador__c.py-abrir_arquivo-red?style=for-the-badge)](gerador_c.py) |
+| 🧵 Liga as fases e chama o `cl.exe` | `main.c` | [![main.py](https://img.shields.io/badge/main.py-abrir_arquivo-blueviolet?style=for-the-badge)](main.py) |
 
 **Onde `main.py` chama cada fase** (cada uma tem um comentário `# Fase N` no código):
 
@@ -67,15 +67,15 @@ Cada fase é um **módulo separado**, como o enunciado exige. A saída de uma é
 
 ## 2. 🔤 Fase 1 — Analisador Léxico
 
-**Arquivo:** [![lexer.py](https://img.shields.io/badge/lexer.py-abrir_arquivo-blue?style=for-the-badge)](lexer.py)
+**Arquivo:** [![lexer.c](https://img.shields.io/badge/lexer.py-abrir_arquivo-blue?style=for-the-badge)](lexer.c)
 
 Lê o texto do programa **caractere por caractere** e o transforma numa lista de **tokens** (palavra reservada, identificador, número, texto, operador, símbolo). Cada token guarda **linha e coluna**. Espaços e comentários (`//` e `/* */`) são ignorados.
 
-[![Classe Lexer completa](https://img.shields.io/badge/Classe_Lexer_completa-linhas_24–132-blue?style=for-the-badge)](lexer.py#L24-L132)
+[![Classe Lexer completa](https://img.shields.io/badge/Classe_Lexer_completa-linhas_24–132-blue?style=for-the-badge)](lexer.c#L24-L132)
 
 | O que faz | Botão |
 |---|---|
-| Define **palavras reservadas**, tipos, operadores duplos (`==`, `<=`, `&&`...) e símbolos | [![Tabelas de tokens](https://img.shields.io/badge/Tabelas_de_tokens-linhas_6–13-blue?style=for-the-badge)](lexer.py#L6-L13) |
+| Define **palavras reservadas**, tipos, operadores duplos (`==`, `<=`, `&&`...) e símbolos | [![Tabelas de tokens](https://img.shields.io/badge/Tabelas_de_tokens-linhas_6–13-blue?style=for-the-badge)](lexer.c#L6-L13) |
 | O **Token** (tipo, texto, linha, coluna) | [![Classe Token](https://img.shields.io/badge/Classe_Token-linhas_7–13-blue?style=for-the-badge)](erros.py#L7-L13) |
 | Andar pelo texto e **contar linha/coluna** | [![olhar e avancar](https://img.shields.io/badge/olhar_e_avancar-linhas_31–43-blue?style=for-the-badge)](lexer.py#L31-L43) |
 | **Laço principal**: pula espaço/comentário e chama `ler_token` | [![Função analisar](https://img.shields.io/badge/Função_analisar-linhas_45–63-blue?style=for-the-badge)](lexer.py#L45-L63) |
