@@ -339,6 +339,6 @@ powershell -ExecutionPolicy Bypass -File testes\testar.ps1
 3. Rodar `--check` nos 3 inválidos → mostrar que cada **fase** barra um erro diferente.
 4. Rodar `--emit-c`, abrir o `.c`, compilar, executar com `5` e mostrar `14C machine (x86)` → **Fase 4**.
 
----
+--
 
 <sub>Tecnologias: C11 · MSVC (`cl.exe`) · Windows x86</sub>
